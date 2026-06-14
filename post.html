@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gujarat Sthapana Divas - Infinity Engineering Works</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Cinzel:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #1a1a1a;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 30px 20px;
+    font-family: 'Lato', sans-serif;
+  }
+
+  .canvas {
+    width: 600px;
+    height: 600px;
+    position: relative;
+    border-radius: 0;
+    overflow: hidden;
+    background: #0d0500;
+    flex-shrink: 0;
+  }
+
+  .bg-photo {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 70% 30%, rgba(180,100,0,0.55) 0%, transparent 55%),
+      radial-gradient(ellipse at 20% 80%, rgba(100,40,0,0.45) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 50%, rgba(30,10,0,0.3) 0%, transparent 80%);
+    z-index: 1;
+  }
+
+  .sun-rays {
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,180,0,0.35) 0%, transparent 65%);
+    top: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+  }
+
+  .sun-circle {
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #FFD050 0%, #FF8C00 50%, #C85000 80%, transparent 100%);
+    top: 95px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    opacity: 0.85;
+  }
+
+  .skyline-svg {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 2;
+  }
+
+  .overlay-dark {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg,
+      rgba(10,4,0,0.55) 0%,
+      rgba(10,4,0,0.08) 35%,
+      rgba(10,4,0,0.2) 60%,
+      rgba(5,2,0,0.88) 100%
+    );
+    z-index: 3;
+  }
+
+  .top-stripe {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 7px;
+    background: linear-gradient(90deg, #FF6600, #FF9900, #FFD700, #FF9900, #FF6600);
+    z-index: 10;
+  }
+
+  .bottom-stripe {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 7px;
+    background: linear-gradient(90deg, #FF6600, #FF9900, #FFD700, #FF9900, #FF6600);
+    z-index: 10;
+  }
+
+  .date-pill {
+    position: absolute;
+    top: 22px;
+    left: 22px;
+    z-index: 8;
+    background: rgba(0,0,0,0.5);
+    border: 1px solid rgba(212,175,55,0.5);
+    border-radius: 20px;
+    padding: 6px 14px;
+  }
+  .date-txt {
+    font-family: 'Cinzel', serif;
+    font-size: 9px;
+    font-weight: 600;
+    color: #D4AF37;
+    letter-spacing: 2px;
+  }
+
+  .badge-66 {
+    position: absolute;
+    top: 18px;
+    right: 22px;
+    z-index: 8;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(212,175,55,0.7);
+    background: rgba(0,0,0,0.55);
+  }
+  .badge-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #FFD060;
+    line-height: 1;
+  }
+  .badge-yrs {
+    font-family: 'Lato', sans-serif;
+    font-size: 8px;
+    letter-spacing: 2px;
+    color: rgba(212,175,55,0.8);
+    text-transform: uppercase;
+  }
+
+  .content {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 32px 26px;
+  }
+
+  .top-label {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 5px;
+    color: #FFD080;
+    text-transform: uppercase;
+    margin-top: 8px;
+    opacity: 0.9;
+  }
+
+  .thin-hr {
+    width: 120px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #D4AF37, transparent);
+    margin: 9px auto;
+  }
+
+  .spacer { flex: 1; }
+
+  .main-heading-guj {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    font-weight: 700;
+    color: #FFE88A;
+    text-align: center;
+    line-height: 1.2;
+    text-shadow: 0 2px 16px rgba(0,0,0,0.7);
+    margin-bottom: 5px;
+  }
+
+  .main-heading-eng {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: #D4AF37;
+    letter-spacing: 5px;
+    text-align: center;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    opacity: 0.85;
+  }
+
+  .divider-ornament {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    width: 65%;
+  }
+  .orn-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(212,175,55,0.65));
+  }
+  .orn-line.r {
+    background: linear-gradient(90deg, rgba(212,175,55,0.65), transparent);
+  }
+  .orn-diamond {
+    width: 7px;
+    height: 7px;
+    background: #D4AF37;
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+
+  .tagline {
+    font-family: 'Lato', sans-serif;
+    font-size: 13px;
+    font-weight: 300;
+    color: rgba(255,220,150,0.88);
+    text-align: center;
+    line-height: 1.7;
+    margin-bottom: 20px;
+    font-style: italic;
+  }
+
+  .logo-bar {
+    background: rgba(0,0,0,0.5);
+    border: 1px solid rgba(212,175,55,0.3);
+    border-radius: 50px;
+    padding: 9px 26px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .logo-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #D4AF37;
+    line-height: 1.3;
+    letter-spacing: 0.5px;
+  }
+
+  .logo-sub {
+    font-family: 'Lato', sans-serif;
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 2.5px;
+    color: rgba(212,175,55,0.6);
+    text-transform: uppercase;
+  }
+
+  .instructions {
+    margin-top: 28px;
+    background: #2a2a2a;
+    border: 1px solid #444;
+    border-radius: 12px;
+    padding: 20px 24px;
+    color: #ccc;
+    font-size: 14px;
+    line-height: 1.8;
+    width: 600px;
+  }
+  .instructions h3 { color: #FFD060; font-size: 15px; margin-bottom: 10px; font-family: 'Cinzel', serif; letter-spacing: 1px; }
+  .instructions b { color: #FFD060; }
+  .step { margin: 6px 0; padding-left: 4px; }
+
+  .caption-box {
+    margin-top: 20px;
+    background: #2a2a2a;
+    border: 1px solid #444;
+    border-radius: 12px;
+    padding: 20px 24px;
+    color: #ccc;
+    font-size: 13px;
+    line-height: 1.9;
+    width: 600px;
+  }
+  .caption-box h3 { color: #FFD060; font-size: 14px; margin-bottom: 10px; font-family: 'Cinzel', serif; letter-spacing: 1px; }
+  .caption-box b { color: #FFD060; }
+  .tag { display: inline-block; background: rgba(212,175,55,0.15); color: #D4AF37; font-size: 11px; padding: 2px 10px; border-radius: 20px; margin: 2px 2px 0; border: 1px solid rgba(212,175,55,0.25); }
+</style>
+</head>
+<body>
+
+<div class="canvas">
+  <div class="bg-photo"></div>
+  <div class="sun-rays"></div>
+  <div class="sun-circle"></div>
+
+  <svg class="skyline-svg" viewBox="0 0 600 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="sky-fade" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#0d0500" stop-opacity="0"/>
+        <stop offset="100%" stop-color="#0d0500" stop-opacity="0.6"/>
+      </linearGradient>
+    </defs>
+    <rect x="0" y="0" width="600" height="200" fill="url(#sky-fade)"/>
+
+    <!-- Left temples -->
+    <rect x="28" y="108" width="20" height="92" fill="#1a0800" opacity="0.92"/>
+    <rect x="24" y="102" width="28" height="11" fill="#1a0800" opacity="0.92"/>
+    <polygon points="38,84 24,102 52,102" fill="#1a0800" opacity="0.92"/>
+    <rect x="34" y="112" width="5" height="9" fill="#FFD060" opacity="0.5"/>
+    <rect x="43" y="112" width="5" height="9" fill="#FFD060" opacity="0.3"/>
+
+    <rect x="68" y="93" width="32" height="107" fill="#220e00" opacity="0.92"/>
+    <rect x="63" y="86" width="42" height="13" fill="#220e00" opacity="0.92"/>
+    <polygon points="84,65 63,86 105,86" fill="#220e00" opacity="0.92"/>
+    <rect x="77" y="98" width="7" height="11" fill="#FFD060" opacity="0.4"/>
+    <rect x="88" y="98" width="7" height="11" fill="#FFD060" opacity="0.3"/>
+
+    <rect x="118" y="98" width="26" height="102" fill="#1a0800" opacity="0.92"/>
+    <rect x="114" y="91" width="34" height="13" fill="#1a0800" opacity="0.92"/>
+    <rect x="127" y="78" width="8" height="17" fill="#1a0800" opacity="0.92"/>
+    <rect x="129" y="65" width="4" height="17" fill="#1a0800" opacity="0.92"/>
+
+    <!-- Right temples (mirrored) -->
+    <rect x="456" y="98" width="26" height="102" fill="#1a0800" opacity="0.92"/>
+    <rect x="452" y="91" width="34" height="13" fill="#1a0800" opacity="0.92"/>
+    <rect x="465" y="78" width="8" height="17" fill="#1a0800" opacity="0.92"/>
+    <rect x="467" y="65" width="4" height="17" fill="#1a0800" opacity="0.92"/>
+
+    <rect x="500" y="93" width="32" height="107" fill="#220e00" opacity="0.92"/>
+    <rect x="495" y="86" width="42" height="13" fill="#220e00" opacity="0.92"/>
+    <polygon points="516,65 495,86 537,86" fill="#220e00" opacity="0.92"/>
+    <rect x="509" y="98" width="7" height="11" fill="#FFD060" opacity="0.4"/>
+    <rect x="520" y="98" width="7" height="11" fill="#FFD060" opacity="0.3"/>
+
+    <rect x="552" y="108" width="20" height="92" fill="#1a0800" opacity="0.92"/>
+    <rect x="548" y="102" width="28" height="11" fill="#1a0800" opacity="0.92"/>
+    <polygon points="562,84 548,102 576,102" fill="#1a0800" opacity="0.92"/>
+
+    <!-- Center gate/arch -->
+    <rect x="175" y="118" width="250" height="82" fill="#160700" opacity="0.88"/>
+    <rect x="200" y="106" width="52" height="14" fill="#160700" opacity="0.88"/>
+    <rect x="348" y="106" width="52" height="14" fill="#160700" opacity="0.88"/>
+    <rect x="205" y="88" width="42" height="22" fill="#160700" opacity="0.88"/>
+    <rect x="353" y="88" width="42" height="22" fill="#160700" opacity="0.88"/>
+    <rect x="220" y="70" width="12" height="22" fill="#160700" opacity="0.88"/>
+    <rect x="368" y="70" width="12" height="22" fill="#160700" opacity="0.88"/>
+    <rect x="222" y="58" width="5" height="16" fill="#D4AF37" opacity="0.75"/>
+    <rect x="373" y="58" width="5" height="16" fill="#D4AF37" opacity="0.75"/>
+    <!-- Arch dome -->
+    <path d="M260 118 Q300 85 340 118" fill="#160700" opacity="0.9"/>
+    <ellipse cx="300" cy="115" rx="55" ry="18" fill="#160700" opacity="0.75"/>
+
+    <!-- Ground -->
+    <path d="M0 158 Q150 140 300 152 Q450 164 600 146 L600 200 L0 200Z" fill="#0d0400" opacity="0.96"/>
+    <path d="M0 168 Q150 153 300 162 Q450 171 600 158 L600 200 L0 200Z" fill="#070200"/>
+  </svg>
+
+  <div class="overlay-dark"></div>
+  <div class="top-stripe"></div>
+  <div class="bottom-stripe"></div>
+
+  <div class="date-pill">
+    <div class="date-txt">1 MAY 1960</div>
+  </div>
+
+  <div class="badge-66">
+    <div class="badge-num">66</div>
+    <div class="badge-yrs">Years</div>
+  </div>
+
+  <div class="content">
+    <div class="top-label">Gujarat Sthapana Divas 2026</div>
+    <div class="thin-hr"></div>
+    <div class="spacer"></div>
+
+    <div class="main-heading-guj">ગુજરાત સ્થાપના દિવસ</div>
+    <div class="main-heading-eng">Gujarat Foundation Day</div>
+
+    <div class="divider-ornament">
+      <div class="orn-line"></div>
+      <div class="orn-diamond"></div>
+      <div class="orn-line r"></div>
+    </div>
+
+    <div class="tagline">
+      ગર્વ છે કે આપણે ગુજરાતી છીએ<br>
+      <span style="font-size:11.5px;opacity:0.75;">Proud to be Gujarati — 66 years of heritage, pride &amp; progress</span>
+    </div>
+
+    <div class="logo-bar">
+      <svg width="42" height="18" viewBox="0 0 60 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 11 Q10 3, 18 11 Q26 19, 34 11 Q42 3, 50 6 Q56 9, 57 8" stroke="#D4AF37" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <circle cx="56" cy="7" r="3.5" stroke="#D4AF37" stroke-width="1.5" fill="none"/>
+      </svg>
+      <div>
+        <div class="logo-name">Infinity Engineering Works</div>
+        <div class="logo-sub">Ahemdabad · Gujarat</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="instructions">
+  <h3>📸 How to Save as Image</h3>
+  <div class="step"><b>Mobile:</b> Take a screenshot → crop to just the post above</div>
+  <div class="step"><b>Windows:</b> Press <b>Win + Shift + S</b> → select the post area → save</div>
+  <div class="step"><b>Mac:</b> Press <b>Cmd + Shift + 4</b> → drag to select the post → saved to Desktop</div>
+  <div class="step"><b>Best quality:</b> Right-click the post → "Save as image" (Chrome/Edge) or use browser zoom 100%</div>
+</div>
+
+<div class="caption-box">
+  <h3>📋 Caption for Instagram &amp; WhatsApp</h3>
+  🌅 ગુજરાત સ્થાપના દિવસની હાર્દિક શુભકામનાઓ! 🙏<br><br>
+  આજે 1 મે — આ ગૌરવશાળી દિવસે આપણું ગુજરાત 66 વર્ષ પૂર્ણ કરે છે. ઉદ્યોગ, સંસ્કૃતિ અને પ્રગતિની ધરા ગુજરાતને સત સત પ્રણામ! 🌟<br><br>
+  On this proud occasion of <b>Gujarat Sthapana Divas</b>, the entire family of <b>Infinity Engineering Works</b> wishes every Gujarati a day full of pride, joy and inspiration. <b>જય ગુજરાત! 🧡</b><br><br>
+  <span class="tag">#GujaratSthapanaDivas</span>
+  <span class="tag">#Gujarat66</span>
+  <span class="tag">#JayJayGarviGujarat</span>
+  <span class="tag">#InfinityEngineeringWorks</span>
+  <span class="tag">#ગુજરાત_સ્થાપના_દિવસ</span>
+  <span class="tag">#ProudGujarati</span>
+  <span class="tag">#Jamnagar</span>
+</div>
+
+</body>
+</html>
